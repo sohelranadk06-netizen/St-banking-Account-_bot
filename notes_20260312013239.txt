@@ -1,0 +1,50 @@
+03.12 1:32 AM
+import json
+import logging
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, MessageHandler, filters, ContextTypes
+
+TOKEN = "8724008265:AAFwxFW7J8iIOMxU6mFkvjAHrdJIPJPdbqE"
+
+ADMIN_ID = 8432541437
+PAYMENT_ADDRESS = "TLZUHkBNwDk7LTzbT4pJFRW26HZTMdb67L"
+
+logging.basicConfig(level=logging.INFO)
+
+USERS_FILE = "users.json"
+
+def load_users():
+try:
+with open(USERS_FILE, "r") as f:
+return json.load(f)
+except:
+return []
+
+def save_user(user_id):
+users = load_users()
+if user_id not in users:
+users.append(user_id)
+with open(USERS_FILE, "w") as f:
+json.dump(users, f)
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+user_id = update.effective_user.id  
+save_user(user_id)  
+
+keyboard = [  
+    [InlineKeyboardButton("Banking Account", callback_data="banking")],  
+    [InlineKeyboardButton("Balance", callback_data="balance")],  
+    [InlineKeyboardButton("Payment", callback_data="payment")]  
+]  
+
+await update.message.reply_text(  
+    "Main Menu",  
+    reply_markup=InlineKeyboardMarkup(keyboard)  
+)
+
+async def menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+query = update.callback_query
+
+এই কোডটি html এ convert করে দাও
